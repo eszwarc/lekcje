@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        function pent(n) {
+            let tablica = [0, 1, 1, 2, 4];
+            if (n <= 5) {
+                return tablica.slice(0, n);
+            }
+            for (let i = 5; i < n; i++) {
+                let suma = 0
+                for (let j = i - 5; j < i; j++) {
+                    suma += tablica[j];
+                }
+                tablica.push(suma)
+            }
+            return tablica
+        }
+    </script>
+</body>
+
+</html>
