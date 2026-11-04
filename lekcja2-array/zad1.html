@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let zdanie = prompt("podaj jakies zdanie");
+      let samogloski = ["a", "ą", "e", "ę", "i", "o", "ó", "u", "y"];
+       for (let i = 0; i<zdanie.length; i++){
+        let litera = zdanie.charAt(i);
+        if(samogloski.includes(litera.toLowerCase())){
+            document.write('<font color="red"><b>' + litera + '</b></font>')
+        } else
+        document.write(litera)
+       }
+    </script>
+  </body>
+</html>
