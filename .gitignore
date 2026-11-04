@@ -1,0 +1,21 @@
+# Private files and folders
+credki.rtf
+ignoreme/
+
+# Documents and media
+*.pdf
+*.jpg
+*.png
+*.pptx
+*.zip
+
+# OS temporary files
+.DS_Store
+
+# Dependencies and build output
+node_modules/
+WelcomeScreen/
+
+# Project-specific paths
+jQuery/jquery-4.0.0.js
+Flask/aplikacje-serwerowe/
