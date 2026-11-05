@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    </style>
+
+</head>
+
+<body>
+    Podaj liczbę: <input type="number" id="number">
+    <button onclick="generuj()">Generuj</button>
+</body>
+<script>
+
+    function generuj() {
+        let n = document.getElementById("number").value
+        for (let i = 0; i < n; i++) {
+            let box = document.createElement("div")
+            let size = Math.floor(Math.random() * 91) + 10
+            box.style.border = "1px black solid"
+            box.style.height = size + "px"
+            box.style.width = size + "px"
+            box.style.position = "absolute"
+            let left = Math.floor(Math.random() * 500) +"px"
+            let top = Math.floor(Math.random() * 500) + "px"
+            box.style.left =left
+            box.style.top = top
+
+            document.body.appendChild(box);
+
+            box.addEventListener("click", function () {
+                this.remove()
+            })
+        }
+
+
+    }
+</script>
+
+</html>

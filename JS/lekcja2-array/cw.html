@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let sekundy = 0;
+
+      // Przypisujemy nasz interwał do stałej "odliczanie"
+      const odliczanie = setInterval(() => {
+        sekundy++; // Zwiększamy liczbę o 1
+        console.log("Minęła sekunda: " + sekundy);
+
+        // Kiedy doliczymy do 3, wyłączamy interwał
+        if (sekundy === 3) {
+          clearInterval(odliczanie); // To polecenie zatrzymuje "budzik"
+          console.log("Koniec odliczania!");
+        }
+      }, 1000); // Kod uruchamia się co 1000 milisekund (1 sekunda)
+    </script>
+  </body>
+</html>

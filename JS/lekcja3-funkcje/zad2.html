@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="text" readonly />
+    
+    <script>
+        let element = document.getElementById("text")
+        let text = "Ciekawe czy uda sie to zrobić         "
+        let speed = 150
+        setInterval(zmiana,speed)
+        function zmiana(){
+            text = text.substring(1) + text.charAt(0)
+            element.value = text
+
+        }
+    </script>
+</body>
+</html>

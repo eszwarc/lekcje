@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        li {
+            border: 1px solid black;
+            margin: 10px;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <input type="text" id="nazwa_zadania">
+        <button id="dodaj">dodaj zadanie</button>
+        <button id="usun">usuń wszystkie</button>
+        <ul></ul>
+    </div>
+    <script>
+        dodaj.addEventListener("click", function () {
+            let lista = document.querySelector("ul")
+            let element = document.createElement("li")
+            let usun1 = document.createElement("button")
+            usun1.textContent = "Usuń"
+            element.innerHTML = nazwa_zadania.value
+            element.append(usun1)
+            lista.prepend(element)
+
+            usun1.addEventListener("click", function () {
+                element.remove()
+            })
+
+        })
+        
+        usun.addEventListener("click", function () {
+            document.querySelector("ul").innerHTML = ""
+        })
+
+    </script>
+</body>
+
+</html>

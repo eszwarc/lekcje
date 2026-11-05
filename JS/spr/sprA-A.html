@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box {
+            height: 100px;
+            width: 100px;
+            background-color: gray;
+            margin: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
+    <script>
+        let boxes = document.getElementsByClassName("box")
+        for (let box of boxes) {
+            box.addEventListener("click", function () {
+                if (box.style.backgroundColor == "gray" || box.style.backgroundColor == "") {
+                    let r = Math.floor(Math.random() * 256);
+                    let g = Math.floor(Math.random() * 256);
+                    let b = Math.floor(Math.random() * 256);
+                    let color = `rgb(${r}, ${g}, ${b})`;
+                    box.style.backgroundColor = color
+                    console.log("color")
+                }
+            })
+            box.addEventListener("dblclick", function () {
+            for (let box of boxes) {
+                if (box.style.backgroundColor !== "gray") {
+                    box.style.backgroundColor = "gray"
+                }
+            }
+            })
+        }
+
+       
+
+           
+
+
+    </script>
+</body>
+
+</html>

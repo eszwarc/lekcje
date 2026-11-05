@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <button id="start" style="display: flex; justify-self: center; ">Start</button>
+    <div
+        style="height: 40px; width: 300px; border: 1px solid black; margin-top: 30px;display: flex; justify-self: center;">
+        <div style="background-color: green;height: 40px; width: 0%;" id="pasek"> </div>
+    </div>
+    <script>
+
+        start.addEventListener("click", function () {
+            let pasek = document.getElementById("pasek")
+            pasek.style.width = "0%"
+            setInterval(rosnie,5000)
+            function rosnie(){
+                
+            }
+        })
+    </script>
+
+</body>
+
+</html>
