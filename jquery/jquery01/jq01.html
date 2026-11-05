@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="jquery-4.0.0.js"></script>
+    <style>
+        #div1 {
+            display: flex;
+            width: 90px;
+            height: 90px;
+            margin: 10px;
+            border: black 1px inset;
+            align-items: center;
+            justify-content: center;
+
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        $(document).ready(function () {
+            $("#btn1").on("click", function () {
+                let answer = confirm("confirm")
+                console.log(answer)
+                if (answer) {
+                    $("#div1").width("180px");
+                    $("#div1").height("180px");
+
+                } else {
+                    $("#div1").width("30px");
+                    $("#div1").height("30px");
+
+                }
+            })
+
+
+        })
+    </script>
+    <div id="div1">div</div>
+    <button id="btn1">button</button>
+</body>
+
+</html>
