@@ -1,43 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-   <style>
-    
-   </style>
-</head>
-<body>
-     Wpisz liczbe:<input type="number" id="liczba">
-     <button type="submit" id="bt"> Start</button><br> <br>
-     <div style="border: 1px black solid; height: 34px; width: 100px;" id="div">
-
-     </div>
+    <style></style>
+  </head>
+  <body>
+    Wpisz liczbe:<input type="number" id="liczba" />
+    <button type="submit" id="bt">Start</button><br />
+    <br />
+    <div
+      style="border: 1px black solid; height: 34px; width: 100px"
+      id="div"
+    ></div>
     <script>
-        let cyfra
+      const output = document.getElementById("div");
+      let timer = null;
 
-         let timer = SetInterval( function (cyfra){
-            for(let i = cyfra; i >= 0; i--){
-                div.innerHTML =`${i}`
-            }
-        },1000)    
-        
-    
-        let bt = document.getElementById("bt");
-        bt.onclick = addEventListener('click', function (){
-            let div = document.getElementById("div");
-            cyfra = document.getElementById("liczba").value;
-            if (cyfra<0){
-            document.write("podaj liczbe dodatnia")
-            }
-            timer(cyfra)
-            console.log(cyfra);
-        })
-        
-        
-        
-        
+      document.getElementById("bt").addEventListener("click", function () {
+        const cyfra = Number(document.getElementById("liczba").value);
+        if (!Number.isInteger(cyfra) || cyfra < 0) {
+          output.innerText = "Podaj liczbe nieujemna";
+          return;
+        }
+
+        clearInterval(timer);
+        let remaining = cyfra;
+        output.innerText = remaining;
+
+        timer = setInterval(function () {
+          if (remaining === 0) {
+            clearInterval(timer);
+            timer = null;
+            return;
+          }
+
+          remaining--;
+          output.innerText = remaining;
+        }, 1000);
+      });
     </script>
-</body>
+  </body>
 </html>
