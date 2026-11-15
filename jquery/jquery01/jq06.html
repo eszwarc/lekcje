@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="jquery-4.0.0.js"></script>
+</head>
+
+<body>
+    <script>
+        $(window).on("mousedown", function (e) {
+            console.log("x: " + e.clientX + ", y: " + e.clientY)
+        })
+
+        $(window).on("mouseup", function (e) {
+            console.log("x: " + e.clientX + ", y: " + e.clientY)
+        })
+        $(window).on("mousemove", function (e) {
+            console.log("x: " + e.clientX + ", y: " + e.clientY)
+        })
+        let x = e.clientX - $("#div").offset().left
+        let y = e.clientY - $("#div").offset().top
+    </script>
+
+</body>
+<div id="div">div</div>
+
+</html>
