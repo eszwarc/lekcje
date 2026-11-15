@@ -1,30 +1,54 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-</head>
+  </head>
 
-<body>
-    <button id="start" style="display: flex; justify-self: center; ">Start</button>
+  <body>
+    <button id="start" style="display: flex; justify-self: center">
+      Start
+    </button>
     <div
-        style="height: 40px; width: 300px; border: 1px solid black; margin-top: 30px;display: flex; justify-self: center;">
-        <div style="background-color: green;height: 40px; width: 0%;" id="pasek"> </div>
+      style="
+        height: 40px;
+        width: 300px;
+        border: 1px solid black;
+        margin-top: 30px;
+        display: flex;
+        justify-self: center;
+      "
+    >
+      <div
+        style="background-color: green; height: 40px; width: 0%;"
+        id="pasek"
+      ></div>
     </div>
+    <p></p>
     <script>
+        let interval
 
-        start.addEventListener("click", function () {
-            let pasek = document.getElementById("pasek")
-            pasek.style.width = "0%"
-            setInterval(rosnie,5000)
-            function rosnie(){
-                
-            }
-        })
+      start.addEventListener("click", function () {
+          let pasek = document.getElementById("pasek")
+          let szerokosc = 0
+          let komunikat  = document.querySelector("p")
+          
+          clearInterval(interval)
+          pasek.style.width = szerokosc + "%"
+          komunikat.textContent = ""
+          interval = setInterval(rosnie,50)
+          function rosnie(){
+              if(szerokosc==100){
+                komunikat.textContent = "Zakończono"
+                clearInterval(interval)
+              } else if(szerokosc<100 ){
+                szerokosc += 1
+                pasek.style.width = szerokosc + "%"
+
+              }
+          }
+      })
     </script>
-
-</body>
-
+  </body>
 </html>

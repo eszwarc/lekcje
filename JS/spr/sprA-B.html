@@ -1,51 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <style>
-        .button {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 20px;
-        }
+      .button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 20px;
+      }
     </style>
-</head>
+  </head>
 
-<body>
-    <div style="height: 200px; width: 200px; background-color: aqua; margin:100px ;display: flex; margin-left: auto;margin-right: auto;"
-        id="box">
+  <body>
+    <div
+      style="
+        height: 200px;
+        width: 200px;
+        background-color: aqua;
+        margin: 100px;
+        display: flex;
+        margin-left: auto;
+        margin-right: auto;
+      "
+      id="box"
+    ></div>
+    <div class="button">
+      <button id="start" style="margin: 10px">start</button>
+      <button id="stop">stop</button>
     </div>
     <div class="button">
-        <button id="start" style="margin: 10px;" onclick="start()">start</button>
-        <button id="stop" onclick="stop()">stop</button>
-    </div>
-    <div class="button"><input type="checkbox" name="obrot" id="obrot">
-        <label for="obrot">Obracaj w nieskończoność</label>
+      <input type="checkbox" name="obrot" id="obrot" />
+      <label for="obrot">Obracaj w nieskończoność</label>
     </div>
     <div class="button">
-        <input type="number" name="kat" id="kat">
+      <input type="number" name="kat" id="kat" />
     </div>
     <script>
-        let box = document.getElementById("box")
-        let kat = parseInt(document.getElementById("kat"))
-        let start = document.getElementById("start");
-        let stop = document.getElementById("stop");
-        let obrot = document.getElementById("obrot")
-        let aktualnyKat = 0
-       function start(){
+      let box = document.getElementById("box");
+      let kat = document.getElementById("kat");
+      let startbtn = document.getElementById("start");
+      let stopbtn = document.getElementById("stop");
+      let obrotcheck = document.getElementById("obrot");
+      let aktualnyKat = 0;
+      let interval
+      startbtn.addEventListener("click", function () {
+        clearInterval(interval)
+        let podany
+        interval = setInterval(function(){
         
-       }
+        },100)
+        if (obrot == "off") {
+          box.style.transform = `rotate(${aktualnyKat}deg)`;
+        } else if (obrot == on){
+            box.style.transform = `rotate( deg)`;
+        }
+      });
 
-       function stop(){
+      function stop() {}
 
-       }
-        
-        console.log(obrot)
+      console.log(obrot);
     </script>
-</body>
-
+  </body>
 </html>

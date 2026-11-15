@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .box {
+        height: 500px;
+        width: 500px;
+        border: 1px solid black;
+        box-sizing: border-box;
+        position: relative;
+      }
+      .circle {
+        border-radius: 50%;
+        border: 1px solid black;
+        height: 20px;
+        width: 20px;
+        position: absolute;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>wynik =</h2>
+    <div class="box">
+      <div class="circle"></div>
+    </div>
+    <script>
+      let circle = document.querySelector(".circle");
+      let wynik = document.querySelector("h2");
+      let box = document.querySelector(".box");
+      let klik = 0;
+      let interval;
+      
+      function zmiana() {
+        let posLeft = Math.floor(Math.random() * 480);
+        let posTop = Math.floor(Math.random() * 480);
+        console.log(posLeft, posTop);
+        circle.style.left = posLeft + "px";
+        circle.style.top = posTop + "px";
+        box.appendChild(circle);
+      }
+      function timer (){
+        interval = setInterval(zmiana, 1000);
+      }
+      timer ()
+      
+      circle.addEventListener("click", function () {
+        klik++;
+        wynik.innerText = "wynik = " + klik;
+        this.remove();
+        clearInterval(interval)
+        zmiana()
+        timer()
+
+      });
+    </script>
+  </body>
+</html>

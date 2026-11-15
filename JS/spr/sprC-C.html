@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      li {
+        border: 1px solid black;
+        margin: 10px;
+        padding: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <input type="text" id="text" />
+    <button id="dodaj">Dodaj</button>
+    <ul></ul>
+    <script>
+      dodaj.addEventListener("click", function () {
+        let lista = document.querySelector("ul");
+        let kupione = document.createElement("button");
+        let usun = document.createElement("button");
+        let element = document.createElement("li");
+        kupione.textContent = "kupione";
+        usun.textContent = "usuń";
+        element.innerHTML = text.value;
+        element.append(kupione);
+        element.append(usun);
+        lista.append(element);
+
+        usun.addEventListener("click", function () {
+          element.remove();
+        });
+        kupione.addEventListener("click", function () {
+          element.innerHTML = `<s>${text.value}</s>`;
+          element.append(kupione);
+          element.append(usun);
+        });
+      });
+    </script>
+  </body>
+</html>

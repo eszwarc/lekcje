@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function FiboDesc(n){
+            let ciag = [0,1]
+            for(let i = 2; i<n; i++){
+                ciag.push(ciag[i-2]+ciag[i-1])
+            }
+            let wynik =  ciag.reverse()
+            return wynik
+        }
+    </script>
+</body>
+</html>
