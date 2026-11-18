@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div
+      id="kula"
+      style="
+        border-radius: 50%;
+        background-color: aqua;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      "
+    >
+      KULA
+    </div>
+    <script>
+      let kula = document.getElementById("kula");
+      let interval;
+      let size = 100;
+      kula.addEventListener("mousedown", grow);
+      kula.addEventListener("mouseup", shrink);
+      kula.addEventListener("mouseout", shrink);
+      function grow() {
+        clearInterval(interval);
+        interval = setInterval(function () {
+          if (size >= 200) {
+            kula.innerText = "power max";
+          }
+
+          if (size < 200) {
+            size += 10;
+          }
+
+          kula.style.width = size + "px";
+          kula.style.height = size + "px";
+        }, 100);
+      }
+      function shrink() {
+        clearInterval(interval);
+        interval = setInterval(function () {
+          if (size > 100) {
+            
+            size -= 10;
+          }
+
+          if (size < 200) {
+            kula.innerText = "KULA";
+          }
+          if(size <=100){
+            clearInterval(interval)
+          }
+
+          kula.style.width = size + "px";
+          kula.style.height = size + "px";
+        }, 100);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        function rotacja(str, n) {
+            let alfabet = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z"]
+            let slowa = str.split(" ")
+            for (let i = 0; i < slowa.length; i++) {
+                let litery = slowa[i].split("");
+                for (let j = 0; j < litery.length; j++) {
+                    let index = alfabet.indexOf(litery[j]);
+                    console.log(litery[j], index);
+                    let newIndex = index + n
+                    if (newIndex >= alfabet.length) {
+                        newIndex -= alfabet.length
+                    }
+                    if (newIndex < 0) {
+                        newIndex += alfabet.length;
+                    }
+                    litery[j] = alfabet[newIndex]
+                }
+                slowa[i] = litery.join("")
+            }
+            return slowa.join(" ")
+        }
+
+
+
+    </script>
+</body>
+
+</html>

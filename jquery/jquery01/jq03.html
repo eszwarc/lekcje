@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="jquery-4.0.0.js"></script>
+    <style>
+        #div1 {
+            display: flex;
+            width: 90px;
+            height: 90px;
+            margin: 10px;
+            border: black 1px inset;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        $(document).ready(function () {
+            let klik = 0
+            let leftStr = $("#div1").css("left");
+            let left = parseInt(leftStr);
+            let bottomStr = $("#div1").css("bottom")
+            let bottom = parseInt(bottomStr);
+            $("#div1").on("click", function () {
+                klik++
+
+                if (klik % 2 == 1) {
+                    left += 50
+                    console.log("left" + left);
+
+                    $("#div1").css("left", left + "px")
+                } else if (klik % 2 == 0) {
+                    bottom -= 50
+                    console.log("bottom" + bottom);
+                    $("#div1").css("bottom", bottom + "px")
+                }
+
+
+            })
+        })
+    </script>
+    <div id="div1">div</div>
+</body>
+
+</html>

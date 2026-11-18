@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="jquery-4.0.0.js"></script>
+    <style>
+        #div1 {
+            display: flex;
+            width: 90px;
+            height: 90px;
+            margin: 10px;
+            border: black 1px inset;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        $(document).ready(function () {
+            let cyfra = 0
+            $("#div1").on("click", function () {
+                cyfra++
+                console.log(cyfra);
+                $("#div1").html(cyfra)
+                if (cyfra % 2 == 0) {
+                    $("#div1").css("background", "green")
+                } else if (cyfra % 2 == 1) {
+                    $("#div1").css("background", "red")
+                }
+            })
+        })
+    </script>
+    <div id="div1">div</div>
+</body>
+
+</html>

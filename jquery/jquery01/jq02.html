@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="jquery-4.0.0.js"></script>
+    <style>
+        #div1 {
+            display: flex;
+            width: 90px;
+            height: 90px;
+            margin: 0px;
+            border: black 1px inset;
+            align-items: center;
+            justify-content: center;
+
+        }
+    </style>
+
+</head>
+
+<body>
+    <script>
+        $(document).ready(function () {
+            let klik = 0
+            $("#div1").on("click", function () {
+                klik++;
+                console.log(klik);
+                if (klik === 1) {
+                    $("#div1").css("position", "absolute")
+                    $("#div1").css("left", "")        // wyczyść left
+                    $("#div1").css("right", "0px")
+                } else if (klik === 2) {
+                    $("#div1").css("position", "absolute")
+                    $("#div1").css("right", "")       // wyczyść right
+                    $("#div1").css("left", "0px")
+                    klik = 0;
+                }
+            })
+        })
+
+
+    </script>
+    <div id="div1">div</div>
+</body>
+
+</html>

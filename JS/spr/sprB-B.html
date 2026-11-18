@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .box {
+        width: 500px;
+        height: 800px;
+        border: 1px solid black;
+        background-color: rgb(221, 218, 212);
+        position: relative;
+        box-sizing: border-box;
+      }
+      .circle {
+        border-radius: 50%;
+        border: 1px solid black;
+        background-color: rgb(255, 255, 255);
+        position: absolute;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <div class="circle"></div>
+      <div class="circle"></div>
+      <div class="circle"></div>
+      <div class="circle"></div>
+      <div class="circle"></div>
+      <div class="circle"></div>
+      <div class="circle"></div>
+      <div class="circle"></div>
+      <div class="circle"></div>
+      <div class="circle"></div>
+    </div>
+    <script>
+      let circles = document.querySelectorAll(".circle");
+      for (let circle of circles) {
+        let size = Math.floor(Math.random() * 21) + 10;
+        let posLeft = Math.floor(Math.random() * (499 - size));
+        let posTop = Math.floor(Math.random() * (799 - size));
+        circle.style.width = size + "px";
+        circle.style.height = size + "px";
+        circle.style.left = posLeft + "px";
+        circle.style.top = posTop + "px";
+
+        circle.addEventListener("click", function () {
+          let interval = setInterval(function () {
+            if (posTop >= 798 - size) {
+              interval = clearInterval(interval);
+              posTop = 798 - size;
+              circle.style.top = posTop + "px";
+            } else {
+              posTop += 1;
+              circle.style.top = posTop + "px";
+            }
+          }, 8);
+        });
+      }
+    </script>
+  </body>
+</html>

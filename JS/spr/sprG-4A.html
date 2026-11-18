@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <input type="text" id="text" />
+    <button id="dodaj">Dodaj</button>
+    <button id="usun">usun wszystkie</button>
+    <ul></ul>
+    <script>
+      let lista = document.querySelector("ul");
+      let dodaj = document.getElementById("dodaj")
+      let usun = document.getElementById("usun")
+      dodaj.addEventListener("click", function(){
+        let nazwa = document.getElementById("text").value
+        let element = document.createElement("li")
+        let przycisk1 = document.createElement("button")
+        przycisk1.innerText = "Zrobione"
+        let przycisk2 = document.createElement("button")
+        przycisk2.innerText = "usun"
+        element.innerText = nazwa
+        element.append(przycisk1)
+        element.append(przycisk2)
+        lista.prepend(element)
+        
+        przycisk1.addEventListener("click",function(){
+            
+            element.style.textDecoration = "underline"
+            element.style.color = "blue"
+            
+            element.append(przycisk1)
+            element.append(przycisk2)
+        })
+        przycisk2.addEventListener("click",function(){
+            element.remove()
+        })
+      })
+      usun.addEventListener("click", function(){
+        lista.innerHTML = ""
+      })
+    </script>
+  </body>
+</html>

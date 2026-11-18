@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <script>
+      /* 
+      //wytluszczony napis
+      document.write("<b>Witaj JavaScript</b>");
+
+      document.write("<br>");
+
+      // wypisywanie liczb po kolei
+      for (let i = -22; i < 22; i++) {
+        document.write(i + " ");
+      }
+
+      document.write("<br>");
+
+      //wypisanie co piątą liczbę malejąco
+      for (let q = 55; q > -15; q = q - 5) {
+        document.write(q + " ");
+      }
+
+      document.write("<br>");
+
+      //wypisanie liczb malejąco bez pewnego zakresu
+      for (let w = 40; w >= 10; w--) {
+        if (w > 15 && w < 25) {
+          continue;
+        } else {
+          document.write(w + " ");
+        }
+      }
+
+      document.write("<br>");
+
+      // liczby nieparzyste konsola
+      for (let e = -39; e < 40; e = e + 2) {
+        if (e >= 3 && e < 30) {
+          continue;
+        } else {
+          console.log(e);
+        }
+      }
+
+      // liczby parzyste konsola
+      for (let r = -20; r < 20; r = r + 2) {
+        if (r > 5 && r < 10) {
+          continue;
+        } else {
+          console.log(r);
+        }
+      }
+
+      //liczby podzielne przez 7
+      for (let t = -100; t < 41; t++) {
+        if (t > -28 && t < 14) {
+          continue;
+        } else if (t % 7 == 0) {
+          console.log(t);
+        } else {
+          continue;
+        }
+      }
+
+      //wypisanie X
+      let num = Math.round(prompt("Podaj liczbę:"));
+
+      while (num > 0) {
+        document.write("X");
+        num--;
+      }
+      document.write("<br>");
+
+      //kwadrat
+      let m = Math.round(prompt("Podaj liczbę do zrobienia kwadratu:"));
+      for (n = m; n > 0; n--) {
+        document.write("X");
+      }
+      for (b = m; b > 0; b--) {}
+      document.write("<br>");
+
+      //silnia
+      let silnia = Math.round(
+        prompt("podaj liczbe z której chcesz wyliczyć silnie:"),
+      );
+      let wynik = 1;
+      for (let u = 1; u <= silnia; u++) {
+        wynik *= u;
+      }
+      document.write(wynik);
+      document.write("<br>");
+
+      //suma liczb parzystych do podaj liczby
+      let liczba_parzysta = Math.round(
+        prompt("podaj liczbe do której chcesz policzyc sume liczb parzystych:"),
+      );
+      let suma = 0;
+      for (let o = 0; o <= liczba_parzysta; o += 2) {
+        suma += o;
+      }
+      document.write(suma);
+
+      // czy liczb jest pierwsza
+      let liczba = Math.floor(
+        prompt("podaj liczbe którą chcesz sprawdisz czy jest pierwsza:"),
+      );
+      let pierwsza = liczba >= 2;
+      let p = 2;
+      while (pierwsza && p * p <= liczba) {
+        if (liczba % p == 0) {
+          pierwsza = false;
+        } else {
+          p++;
+        }
+      }
+      if (pierwsza) {
+        alert(liczba + " jest liczbą pierwszą");
+      } else {
+        alert(liczba + " nie jest liczbą pierwszą");
+      }
+        */
+      //REGON
+      //let regon = window.prompt("podaj REGON");
+
+      let regon = window.prompt("Podaj REGON:");
+      let regonLen = regon.length;
+      let regonSum = 0;
+      window.alert(regonLen);
+      if (regonLen == 9) {
+        for (i = 0; i < regonLen - 1; i++) {
+          let weights = [8, 9, 2, 3, 4, 5, 6, 7];
+          regonSum += regon[i] * weights[i];
+        }
+        let regonCheck = regonSum % 11;
+        if (regonCheck % 10 == regon[regonLen - 1]) {
+          window.alert("REGON jest poprawny.");
+        } else {
+          window.alert("REGON nie jest poprawny.");
+        }
+      } else if (regonLen == 14) {
+        for (i = 0; i < regonLen - 1; i++) {
+          let weights = [2, 4, 8, 5, 0, 9, 7, 3, 6, 1, 2, 4, 8];
+          regonSum += regon[i] * weights[i];
+        }
+        let regonCheck = regonSum % 11;
+        if (regonCheck % 10 == regon[regonLen - 1]) {
+          window.alert("REGON jest poprawny.");
+        } else {
+          window.alert("REGON nie jest poprawny.");
+        }
+      } else {
+        window.alert(
+          "Niepoprawna ilość cyfr (Numer REGON powinien mieć 9 lub 14 cyfr). Spróbuj ponownie.",
+        );
+      }
+    </script>
+  </body>
+</html>

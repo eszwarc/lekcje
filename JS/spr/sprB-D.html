@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function sentenceStats(txt){
+            let pytajniki = 0
+            let wykrzykniki = 0
+            for (let znak of txt){
+                if (znak == "!"){
+                    wykrzykniki ++
+                } else if (znak == "?"){
+                    pytajniki ++
+                }
+            }
+            let znaki = wykrzykniki + pytajniki
+            txt = txt.replaceAll("!",".")
+            txt = txt.replaceAll("?",".")
+            let zdania = txt.split(".") 
+            zdania = zdania.slice(0,-1)
+            console.log(zdania)
+            let dlugie = 0
+            for (let i = 0; i<zdania.length; i++){
+                let zdanie = zdania[i].trim().split(" ")
+                let dlugosc = zdanie.length
+                
+                if (dlugosc> 5){
+                    dlugie ++
+                }
+                console.log(dlugosc)
+            }
+            wynik = `Zdań: ${zdania.length}, zakończonych ! lub ?: ${znaki} , długich (więcej niż 5 słów): ${dlugie}`
+
+            return wynik
+        }
+    </script>
+</body>
+</html>

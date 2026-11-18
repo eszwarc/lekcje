@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+    </style>
+  </head>
+  <body>
+    <img src="image/Mercedes_AMG_Petronas_GP.webp" alt="" id="logo" />
+    <script>
+      const logo = document.getElementById("logo");
+      let width = 200
+      let rosnie = true
+      setInterval(() => {
+        if (rosnie){
+          width += 6
+          if (width>=260){
+            rosnie = false
+          }
+        } else{
+          width -= 6
+          if (width<=200){
+            rosnie = true
+          }
+        }
+        logo.style.width = width + "px"
+      }, 100);
+
+    </script>
+  </body>
+</html>

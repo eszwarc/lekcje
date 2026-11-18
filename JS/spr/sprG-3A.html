@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <input type="number" id="number" />
+    <button id="start">start</button>
+    <div
+      id="output"
+      style="height: 50px; width: 100px; border: 1px solid black"
+    ></div>
+    <script>
+      
+      let output = document.getElementById("output");
+      let start = document.getElementById("start");
+      let interval
+      
+      start.addEventListener("click", function () {
+        clearInterval(interval)
+        let remaining  = Number(document.getElementById("number").value);
+        interval = setInterval(function () {
+        
+          console.log(remaining)
+          output.innerHTML = remaining;
+          
+          if(remaining <= 0){
+            clearInterval(interval)
+          }
+          remaining --;
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="jquery-4.0.0.js"></script>
+
+</head>
+
+<body>
+    <script>
+        $(document).ready(function () {
+            $("#bt1").on("click", function () {
+                console.log("klik")
+            })
+            $("#div1").html("pochylony tekst") //ustawienie html-a
+            $("#div1").html() //pobranie html-a
+
+
+        })
+    </script>
+    <button id="bt1">bt1</button>
+    <div id="div1">hello</div>
+</body>
+
+</html>

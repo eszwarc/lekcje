@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2 id="wynik">Wynik:</h2>
+    <div style="width: 500px; height:500px; border: 1px black solid;"></div>
+    <div style="border-radius: 50%;width:50px; height: 50px;" id="kulka"></div>
+    <script>
+        setInterval(zmiana, 1000)
+        let suma = 0
+        let wynik = document.getElementById("wynik")
+        let kula = document.getElementById("kulka")
+
+        function zmiana() {
+            let r = Math.floor(Math.random() * 256)
+            let g = Math.floor(Math.random() * 256)
+            let b = Math.floor(Math.random() * 256)
+            let kolor = `rgb(${r}, ${g}, ${b})`
+            let left = Math.floor(Math.random() * 450) + 10 + "px"
+            let top = Math.floor(Math.random() * 450) + 65 + "px"
+            kula.style.position = "absolute"
+            kula.style.left = left
+            kula.style.top = top
+            kula.style.backgroundColor = kolor
+            document.body.appendChild(kula)
+        }
+        kula.addEventListener("click", function () {
+            suma++
+            wynik.innerText = "Wynik: " + suma
+            this.remove()
+            
+        })
+    </script>
+</body>
+
+</html>
