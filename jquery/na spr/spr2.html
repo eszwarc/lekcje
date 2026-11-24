@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-4.1.0.js"></script>
+    <style>
+      table,
+      td,
+      th {
+        border: 1px solid black;
+        border-collapse: collapse;
+        padding: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <table id="table"></table>
+    <script>
+      $(document).ready(function () {
+        const data = {
+          columns: ["produkt", "cena / szt", "liczba", "wartość", "Rabat (zł)"],
+          products: [
+            { price: "2.22", product: "kurtka" },
+            { price: "3.34", product: "szalik" },
+            { price: "4.44", product: "rękawiczki" },
+            { price: "5.55", product: "buty" },
+            { price: "6.66", product: "bluza" },
+            { price: "7.77", product: "coś na wieczór" },
+          ],
+        };
+        const rabatyDiv = $("<div>").text("Rabaty(%):")
+        const rabaty = [0,5, 10, 15, 20, 25, 30];
+        const rabatySel = $("<select>")
+        for (let i = 0; i < rabaty.length; i++) {
+          const rabatyOpt = $("<option>").text(rabaty[i]+"%").val(rabaty[i])
+            rabatySel.append(rabatyOpt)
+        }
+
+        const table = $("#table");
+        rabatyDiv.append(rabatySel)
+        table.before(rabatyDiv)
+
+        const header = $("<tr>");
+        for (let i = 0; i < data.columns.length; i++) {
+          const th = $("<th>");
+          header.append(th.text(data.columns[i]));
+        }
+        table.append(header);
+        for (let j = 0; j < data.products.length; j++) {
+          const wiersz = $("<tr>").addClass("produkt");
+
+          const select = $("<select>");
+
+          for (let i = 1; i <= 50; i++) {
+            const option = $(`<option>`).val(i).text(i);
+            select.append(option);
+          }
+
+          const wartTd = $("<td>");
+          select.on("change", function () {
+            const liczba = select.val();
+            const cena = data.products[j].price;
+            const wartosc = (liczba * cena).toFixed(2);
+            wartTd.text(wartosc);
+          });
+          select.trigger("change");
+           const rabTd = $("<td>")
+          rabatySel.on("change", function(){
+            const rabatWart = rabatySel.val()
+            const norWart= (select.val() * data.products[j].price).toFixed(2)
+            const rabat = norWart *(rabatWart/100)
+            rabTd.text(rabat.toFixed(2))
+            wartTd.text((norWart - rabat).toFixed(2));
+          })
+          rabatySel.trigger("change");
+
+
+
+          wiersz.append($("<td>").text(data.products[j].product));
+          wiersz.append($("<td>").text(data.products[j].price));
+          wiersz.append($("<td>").append(select));
+          
+          wiersz.append(wartTd);
+
+
+
+          wiersz.append(rabTd);
+          table.append(wiersz);
+        }
+
+
+        const sumaTr = $("<tr>")
+          const sumaSum = $("<td>").text("SUMA:")
+          const sumaPusta= $("<td>")
+          const sumaIlosc = $("<td>")
+         const sumaWart = $("<td>")
+          const sumaRab = $("<td>")
+        sumaTr.append(sumaSum,sumaPusta,sumaIlosc,sumaWart,sumaRab)
+
+        table.append(sumaTr)
+          
+      });
+    </script>
+  </body>
+</html>

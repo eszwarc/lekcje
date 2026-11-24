@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="jquery-4.0.0.js"></script>
+    <style>
+      .tile {
+        width: 100px;
+        height: 100px;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 50px;
+        border-radius: 10px;
+        background-color: blue;
+        margin: 10px;
+      }
+      #mainContainer,
+      #resultContainer {
+        display: flex;
+        margin: 10px;
+        flex-wrap: wrap;
+      }
+      .selected {
+        background-color: aquamarine;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="generuj">Generuj</button>
+    <button id="lewo">w Lewo</button>
+    <button id="prawo">w Prawo</button>
+    <select name="ile" id="ile"></select>
+    <button id="clearButton">usun wszystkie</button>
+    <div id="mainContainer"></div>
+    <div id="resultContainer"></div>
+    
+    <script>
+      $(document).ready(function () {
+        for (let i = 1; i <= 10; i++) {
+          $("#ile").append(`<option>${i}`);
+        }
+
+        $("#generuj").on("click", function () {
+          $("#mainContainer").empty();
+
+          for (let i = 1; i <= $("#ile").val(); i++) {
+            const tile = $('<div class="tile">');
+            tile.text(i);
+            $("#mainContainer").append(tile);
+
+            tile.on("click", function () {
+              $(".tile").removeClass("selected");
+              $(this).addClass("selected");
+            });
+          }
+        });
+
+        $("#lewo").on("click", function () {
+          const selected = $(".selected");
+          const prev = $(".selected").prev();
+          if (prev.length > 0) {
+            prev.before(selected);
+          }
+        });
+        $("#prawo").on("click", function () {
+          const selected = $(".selected");
+          const next = $(".selected").next();
+          if (next.length > 0) {
+            next.after(selected);
+          }
+        });
+
+        $("#clearButton").on("click", function () {
+          $("#mainContainer").empty();
+        });
+      });
+    </script>
+  </body>
+</html>

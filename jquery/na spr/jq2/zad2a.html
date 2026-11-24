@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="jquery-4.0.0.js"></script>
+    <style>
+        body{
+            display: flex;
+            gap: 10px;
+        }
+      .element {
+        width: 50px;
+        height: 50px;
+        background-color: blue;
+        color: aliceblue;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      $(document).ready(function(){
+        let ifClicked =""
+          for(let i =1;i<=3; i++){
+              const element = $(`<div class="element" id="element${i}">`)
+              element.text(i)
+              $("body").append(element)
+              $(`#element${i}`).on("click", function(){
+                  if(ifClicked != i){
+                    element.css("background","green")
+                    element.text("100")
+                    $(`#element${ifClicked}`).css("background","blue").text(`${ifClicked}`)
+                    ifClicked = i
+                  }
+              })
+          }
+      })
+    </script>
+  </body>
+</html>
