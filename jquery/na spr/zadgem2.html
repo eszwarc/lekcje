@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-4.1.0.js"></script>
+  </head>
+  <body>
+    <div style="display: flex; gap: 40px">
+      <div id="leftPanel">
+        <h3>Nowy moduł</h3>
+        <input type="text" id="modName" placeholder="Nazwa modułu" />
+        <button id="addModBtn">Dodaj moduł</button>
+
+        <h3>Nowa lekcja</h3>
+        <select id="modSelect"></select
+        ><br /><br />
+        <input type="text" id="lessonName" placeholder="Temat lekcji" /><br />
+        <p id="pointsLabel">Punkty za lekcję: 50 pkt</p>
+        <input
+          type="range"
+          id="pointsRange"
+          min="10"
+          max="100"
+          step="10"
+          value="50"
+        /><br />
+        <button id="addLessonBtn">Dodaj lekcję</button>
+      </div>
+      <div id="rightPanel"></div>
+    </div>
+    <script>
+      $(document).ready(function () {
+        let courses = [
+          {
+            id: 1,
+            title: "Podstawy jQuery",
+            lessons: [
+              {
+                id: 101,
+                topic: "Selektory i zdarzenia",
+                status: "Zaliczone",
+                points: 40,
+              },
+              {
+                id: 102,
+                topic: "Manipulacja CSS i klasami",
+                status: "W trakcie",
+                points: 80,
+              },
+            ],
+          },
+          {
+            id: 2,
+            title: "Tablice i obiekty JS",
+            lessons: [
+              {
+                id: 201,
+                topic: "Metody find i forEach",
+                status: "Zaliczone",
+                points: 100,
+              },
+            ],
+          },
+        ];
+
+        $("#pointsRange").on("input", function () {
+            const points = $(this).val()
+          $("#pointsLabel").text(`Punkty za lekcję: ${points} pkt`)
+        });
+          function render() {
+          const modSelect = $("#modSelect");
+          const rightPanel = $("#rightPanel");
+
+          modSelect.empty();
+          rightPanel.empty();
+
+          for (let i = 0; i < courses.length; i++) {
+            const modul = courses[i];
+
+            // Aktualizacja listy <select> po lewej stronie
+            modSelect.append($("<option>").val(modul.id).text(modul.title));
+
+            // Zliczanie zaliczonych lekcji
+            const wszystkie = modul.lessons.length;
+            let zaliczone = 0;
+            for (let j = 0; j < wszystkie; j++) {
+              if (modul.lessons[j].status === "Zaliczone") {
+                zaliczone++;
+              }
+            }
+
+            // Obliczanie procentu ukończenia (zabezpieczenie przed dzieleniem przez 0)
+            let procent = 0;
+            if (wszystkie > 0) {
+              procent = Math.floor((zaliczone / wszystkie) * 100);
+            }
+
+            // Kontener na moduł
+            const card = $("<div>").css({
+              border: "1px solid #333",
+              padding: "15px",
+              "margin-bottom": "15px",
+            });
+
+            // Nagłówek i przycisk usuwania modułu
+            const header = $("<div>").css({
+              display: "flex",
+              "justify-content": "space-between",
+              "align-items": "center",
+            });
+            header.append($("<h2>").text(`${modul.title} (${procent}%)`));
+
+            const delModBtn = $("<button>")
+              .text("Usuń moduł")
+              .on("click", function () {
+                courses.splice(i, 1);
+                render();
+              });
+            header.append(delModBtn);
+            card.append(header);
+
+            // Pasek postępu
+            const progressBg = $("<div>").css({
+              width: "250px",
+              height: "20px",
+              "background-color": "#ddd",
+              "margin-bottom": "15px",
+            });
+            const progressFill = $("<div>").css({
+              width: `${procent}%`,
+              height: "100%",
+              "background-color": "green",
+            });
+            progressBg.append(progressFill);
+            card.append(progressBg);
+
+            // Lista lekcji w module
+            for (let j = 0; j < modul.lessons.length; j++) {
+              const lekcja = modul.lessons[j];
+
+              const row = $("<div>").css({
+                display: "flex",
+                gap: "15px",
+                "align-items": "center",
+                "margin-bottom": "8px",
+              });
+
+              row.append($("<span>").text(lekcja.topic));
+
+              // Kolor tła dla punktów
+              let kolor = "lightcoral";
+              if (lekcja.points > 70) {
+                kolor = "lightgreen";
+              } else if (lekcja.points >= 40) {
+                kolor = "orange";
+              }
+
+              const pointsBadge = $("<span>")
+                .text(`${lekcja.points} pkt`)
+                .css({
+                  "background-color": kolor,
+                  padding: "2px 8px",
+                });
+              row.append(pointsBadge);
+
+              // Select statusu lekcji
+              const statusSelect = $("<select>");
+              statusSelect.append(
+                $("<option>").val("W trakcie").text("W trakcie")
+              );
+              statusSelect.append(
+                $("<option>").val("Zaliczone").text("Zaliczone")
+              );
+              statusSelect.val(lekcja.status);
+
+              statusSelect.on("change", function () {
+                courses[i].lessons[j].status = $(this).val();
+                render();
+              });
+
+              row.append(statusSelect);
+              card.append(row);
+            }
+
+            rightPanel.append(card);
+          }
+        }
+
+        // 3. Dodawanie nowego modułu
+        $("#addModBtn").on("click", function () {
+          const nazwa = $("#modName").val().trim();
+          if (nazwa === "") return;
+
+          courses.push({
+            id: Date.now(),
+            title: nazwa,
+            lessons: [],
+          });
+
+          $("#modName").val("");
+          render();
+        });
+
+        // 4. Dodawanie nowej lekcji
+        $("#addLessonBtn").on("click", function () {
+          const wybraneId = Number($("#modSelect").val());
+          const temat = $("#lessonName").val().trim();
+          const punkty = Number($("#pointsRange").val());
+
+          if (temat === "") return;
+
+          const wybranyModul = courses.find((m) => m.id === wybraneId);
+          if (wybranyModul) {
+            wybranyModul.lessons.push({
+              id: Date.now(),
+              topic: temat,
+              status: "W trakcie",
+              points: punkty,
+            });
+          }
+
+          $("#lessonName").val("");
+          render();
+        });
+
+        // Wywołanie startowe
+        render();
+              
+
+
+      });
+    </script>
+  </body>
+</html>
