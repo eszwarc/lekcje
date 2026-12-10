@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-4.1.0.js"></script>
+    <style>
+      table {
+        border: 1px solid black;
+        border-collapse: collapse;
+        padding: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="generuj">generuj</button>
+    <table id="table"></table>
+    <script>
+      $(document).ready(function () {
+        const data = {
+          header: {
+            lps: ["lp", "cena", "produkt"],
+          },
+          products: {
+            prices: ["5,60", "3,23", "7,45", "10,00", "3,20", "9,22"],
+            names: ["chleb", "mąka", "masło", "kefir", "dżem", "inne"],
+          },
+        };
+
+        $("#generuj").on("click", function () {
+          $("#table").empty();
+          const header = $("<tr>"); // wiersz tabeli
+          for (let i = 0; i < data.header.lps.length; i++) {
+            const th = $("<th>");
+            th.text(data.header.lps[i]);
+            header.append(th);
+          }
+          $("#table").append(header);
+
+          for (let j = 0; j < data.products.prices.length; j++) {
+            const tr = $("<tr>");
+            tr.append($("<td>").text(j + 1));
+            tr.append($("<td>").text(data.products.prices[j]));
+            tr.append($("<td>").text(data.products.names[j]));
+            $("#table").append(tr);
+          }
+
+          suma = 0;
+          for (let j = 0; j < data.products.prices.length; j++) {
+            const cena = parseFloat(data.products.prices[j].replace(",", "."));
+            suma += cena;
+          }
+          suma = suma.toFixed(2).replace(".", ",");
+          const sumaRow = $("<tr>");
+          sumaRow.append($("<td>").text("Suma:"));
+          sumaRow.append($("<td>").text(suma));
+          sumaRow.append($("<td>").text(""));
+          $("#table").append(sumaRow);
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="jquery-4.0.0.js"></script>
+    <style>
+       div {
+            margin-right: 5px;
+        }
+        .element {
+            width: 100px;
+            height: 100px;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 50px;
+            border-radius: 10px;
+        }
+        #mainbox, #resultbox {
+            display: flex;
+            margin: 10px;;
+            flex-wrap: wrap;
+        }
+    </style>
+  </head>
+  <body>
+    liczba kafelków:
+    <select name="ilosc" id="ilosc"></select>
+    <button id="generuj">generuj</button>
+    <div id="mainbox"></div>
+    <div id="resultbox"></div>
+    <script>
+      $(document).ready(function () {
+        function randColor() {
+          let randColor = "#";
+          for (let i = 0; i < 6; i++) {
+            randColor += Math.floor(Math.random() * 16).toString(16);
+          }
+          return randColor;
+        }
+
+        function randNumber() {
+          let randNumber = Math.floor(Math.random() * 10) + 1;
+          return randNumber
+        }
+
+        for(let i =1;i<=10;i++ ){
+            $("#ilosc").append(`<option>${i}`)
+        }
+
+
+        $("#generuj").on("click", function () {
+          $("#mainbox").empty();
+          $("#resultbox").empty();
+          for(let i =1;i<=$("#ilosc").val();i++){
+            const element = $(`<div class="element">`)
+            element.text(randNumber())
+            element.css("background-color",randColor())
+            $("#mainbox").append(element)
+
+
+            element.on("click", function(){
+                let eleColor = element.css("background-color")
+                let eleNunber = parseInt(element.text())
+                $("#resultbox").empty();
+                for(let j=1;j<=eleNunber;j++){
+                    const eleResult = $(`<div class="element">`)
+                    eleResult.text(j)
+                    eleResult.css("background-color", eleColor)
+                    
+
+                    eleResult.on("click", function(){
+                        $(this).remove()
+                    })
+                    $("#resultbox").append(eleResult)
+                    
+
+                }
+            })
+          }
+         
+        });
+      });
+    </script>
+  </body>
+</html>

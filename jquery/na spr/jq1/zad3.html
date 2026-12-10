@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="jquery-4.1.0.js"></script>
+    <style>
+      #div {
+        height: 90px;
+        width: 90px;
+        border: 1px solid black;
+        color: aqua;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="div"></div>
+    <script>
+      $(document).ready(function () {
+        let klik = 0;
+        $("#div").on("click", function () {
+          klik += 1;
+          let lewo = parseInt($("#div").css("left"));
+          let gora = parseInt($("#div").css("top"));
+          if (klik % 2 == 1) {
+            $("#div").css("position", "absolute");
+            lewo += 50;
+            $("#div").css("left", lewo + "px");
+          } else if (klik % 2 == 0) {
+            $("#div").css("position", "absolute");
+            gora += 50;
+            $("#div").css("top", gora + "px");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

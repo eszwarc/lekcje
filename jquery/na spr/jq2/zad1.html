@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="jquery-4.0.0.js"></script>
+    <style>
+      .element {
+        width: 50px;
+        height: 50px;
+        background-color: blue;
+        color: aliceblue;
+      }
+      #box {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-sizing: border-box;
+        gap: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="dodaj">Generuj elementy</button>
+    <button id="usun">usun wszystkie</button>
+    <select name="ilosc" id="ilosc">
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5">5</option>
+      <option value="6">6</option>
+      <option value="7">7</option>
+      <option value="8">8</option>
+      <option value="9">9</option>
+    </select>
+    <div id="box"></div>
+    <script>
+      $(document).ready(function () {
+        $("#dodaj").on("click", function () {
+          $("#box").empty();
+          let ile = $("#ilosc").val();
+          for (let i = 1; i <= ile; i++) {
+            const element = $(`<div class="element" id="element${i}">${i}</div>`);
+            $("#box").append(element);
+            $(`#element${i}`).on("click", function(){
+                let x= confirm("czy chcesz go usunąć?")
+                if(x){
+                    $(`#element${i}`).remove()
+                }
+            });
+          }
+        });
+        $("#usun").on("click", function () {
+          $(".element").remove();
+        });
+      });
+    </script>
+  </body>
+</html>

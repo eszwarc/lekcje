@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Ruchome panele - jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { height: 100vh; overflow: hidden; background-color: #222; }
+
+        /* Wspólne style dla wszystkich ruchomych paneli */
+        .panel {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            font-weight: bold;
+            cursor: grab;
+            user-select: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .panel:active {
+            cursor: grabbing;
+        }
+
+        /* Panel A */
+        #panel-a {
+            top: 50px;
+            left: 50px;
+            width: 220px;
+            height: 400px;
+            background-color: #007bff;
+        }
+
+        /* Panel B */
+        #panel-b {
+            top: 50px;
+            left: 300px;
+            width: 450px;
+            height: 400px;
+            background-color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="panel-a" class="panel">A</div>
+    <div id="panel-b" class="panel">B</div>
+
+    <script>
+        let activePanel = null; // Przechowuje aktualnie przesuwany panel
+        let offsetX = 0;
+        let offsetY = 0;
+        let topZIndex = 1;      // Licznik do wysuwania klikniętego panelu na wierzch
+
+        // 1. Kliknięcie na dowolny panel (.panel)
+        $(".panel").on("mousedown", function (e) {
+            activePanel = $(this); // Zapamiętujemy kliknięty panel
+            
+            // Wysuwamy aktywny panel nad pozostałe
+            topZIndex++;
+            activePanel.css("z-index", topZIndex);
+
+            // Obliczamy przesunięcie kursora wewnątrz klikniętego panelu
+            offsetX = e.clientX - activePanel.offset().left;
+            offsetY = e.clientY - activePanel.offset().top;
+
+            console.log("Chwycono -> x: " + e.clientX + ", y: " + e.clientY);
+        });
+
+        // 2. Puszczenie przycisku myszy zwalnia panel
+        $(window).on("mouseup", function (e) {
+            if (activePanel !== null) {
+                console.log("Puszczono -> x: " + e.clientX + ", y: " + e.clientY);
+                activePanel = null;
+            }
+        });
+
+        // 3. Ruch myszą przesuwa tylko ten panel, który jest aktualnie chwycony
+        $(window).on("mousemove", function (e) {
+            if (activePanel !== null) {
+                let x = e.clientX - offsetX;
+                let y = e.clientY - offsetY;
+
+                activePanel.css({
+                    left: x + "px",
+                    top: y + "px"
+                });
+
+                console.log("Przesuwanie -> x: " + e.clientX + ", y: " + e.clientY);
+            }
+        });
+    </script>
+
+</body>
+</html>

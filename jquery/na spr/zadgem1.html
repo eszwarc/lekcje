@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-4.1.0.js"></script>
+  </head>
+  <body>
+    <select id="prodSelect"></select>
+    <button id="addBtn">Dodaj do zamówienia</button>
+    <br /><br />
+    Rabat dla całego zamówienia:
+
+    <table
+      id="orderTable"
+      border="1"
+      style="border-collapse: collapse; margin-top: 10px"
+    ></table>
+    <script>
+      $(document).ready(function () {
+        const storeData = {
+          columns: [
+            "Lp.",
+            "Produkt",
+            "Cena jedn.",
+            "Ilość",
+            "Rabat (zł)",
+            "Wartość po rabacie",
+            "Akcja",
+          ],
+          products: [
+            { id: 1, name: "Klawiatura mechaniczna", price: "249,99" },
+            { id: 2, name: "Mysz bezprzewodowa", price: "129,50" },
+            { id: 3, name: "Podkładka XL", price: "45,00" },
+            { id: 4, name: "Słuchawki studyjne", price: "399,00" },
+          ],
+        };
+        let cart = [];
+
+        const selectRab = $("<select>");
+        let rabaty = [0, 10, 20, 30];
+        for (let i = 0; i < rabaty.length; i++) {
+          const optionRab = $("<option>").val(rabaty[i]).text(`${rabaty[i]} %`);
+          selectRab.append(optionRab);
+        }
+        const table = $("#orderTable");
+        table.before(selectRab);
+
+        const selectProd = $("#prodSelect");
+        for (let i = 0; i < storeData.products.length; i++) {
+          const optionProd = $("<option>")
+            .val(storeData.products[i].id)
+            .text(
+              `${storeData.products[i].name} (${storeData.products[i].price} zł)`,
+            );
+          selectProd.append(optionProd);
+        }
+
+        $("#addBtn").on("click", function () {
+          const id = Number($("#prodSelect").val());
+          const addedId = cart.findIndex((product) => product.id === id);
+
+          if (addedId != -1) {
+            // SCENARIUSZ 1: Produkt już jest w koszyku
+            cart[addedId].amount += 1;
+          } else {
+            // SCENARIUSZ 2: Produktu jeszcze nie ma w koszyku
+            cart.push({
+              id: id,
+              name: storeData.products[id - 1].name,
+              price: storeData.products[id - 1].price,
+              amount: 1,
+            });
+          }
+
+          console.log(id, addedId);
+          console.log(cart);
+          function renderTable() {
+            table.empty();
+            const Header = $("<tr>");
+            for (let i = 0; i < storeData.columns.length; i++) {
+              const th = $("<th>").text(storeData.columns[i]);
+              Header.append(th);
+            }
+            table.append(Header);
+
+            let sumaSztuk = 0;
+            let sumaRabatu = 0;
+            let sumaWartosci = 0;
+
+            for (let i = 0; i < cart.length; i++) {
+              const tr = $("<tr>");
+              tr.append($("<td>").text(i + 1)); // i + 1, żeby numeracja była od 1, a nie od 0
+              tr.append($("<td>").text(cart[i].name)); // nazwa z koszyka
+              tr.append($("<td>").text(cart[i].price)); // cena z koszyka
+
+              const SelectIlosc = $("<select>");
+              for (let i = 1; i <= 20; i++) {
+                const optionIlosc = $("<option>").val(i).text(i);
+                SelectIlosc.append(optionIlosc);
+              }
+              SelectIlosc.val(cart[i].amount); // zapamiętujemy aktualną ilość
+
+              SelectIlosc.on("change", function () {
+                cart[i].amount = Number($(this).val());
+
+                renderTable();
+              });
+
+              tr.append($("<td>").append(SelectIlosc));
+              const procRabatu = selectRab.val();
+              const cena = parseFloat(cart[i].price.replace(",", "."));
+              const ilosc = cart[i].amount;
+              const wartosc = cena * ilosc;
+              const rabatZl = wartosc * (procRabatu / 100);
+              const wartoscPoRabacie = wartosc - rabatZl;
+              console.log(cena, ilosc, wartosc, rabatZl, wartoscPoRabacie);
+
+              tr.append(
+                $("<td>").text(`${rabatZl.toFixed(2).replace(".", ",")}`),
+              );
+              tr.append($("<td>").text(`${wartoscPoRabacie.toFixed(2)}`));
+
+              const usunBtn = $("<button>")
+                .text("usun")
+                .on("click", function () {
+                  cart.splice(i, 1);
+                  renderTable();
+                });
+
+              tr.append($("<td>").append(usunBtn));
+
+              sumaSztuk += cart[i].amount;
+              sumaRabatu += rabatZl;
+              sumaWartosci += wartoscPoRabacie;
+
+              table.append(tr);
+            }
+            const sumaRow = $("<tr>");
+            sumaRow.append($("<td>").text("suma:"));
+            sumaRow.append($("<td>"));
+            sumaRow.append($("<td>"));
+            sumaRow.append($("<td>").text(sumaSztuk));
+            sumaRow.append($("<td>").text(sumaRabatu));
+            sumaRow.append($("<td>").text(sumaWartosci));
+            table.append(sumaRow);
+          }
+          renderTable();
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-4.1.0.js"></script>
+    <style>
+      table {
+        border: 1px solid black;
+      }
+    </style>
+  </head>
+  <body>
+    <select id="prodSel"></select
+    ><br />
+    <button id="dodaj">DODAJ</button><br />
+    <table id="table"></table>
+    <script>
+      $(document).ready(function () {
+        /*  const produkty = [
+          { id: 101, nazwa: "Laptop Pro", cena: 4500 },
+          { id: 102, nazwa: "Mysz bezprzewodowa", cena: 150 },
+          { id: 103, nazwa: "Klawiatura mechaniczna", cena: 350 },
+          { id: 104, nazwa: "Monitor 4K", cena: 1800 },
+        ];
+
+        $("#generuj").on("click", function () {
+          $("#table").empty();
+          for (let i = 0; i < produkty.length; i++) {
+            const tr = $("<tr>");
+            tr.append($("<td>").text(produkty[i].id));
+            tr.append($("<td>").text(produkty[i].nazwa));
+            tr.append($("<td>").text(produkty[i].cena));
+
+            $("#table").append(tr);
+          }
+        });*/
+        const data = {
+          head: ["lp", "produkt", "cena", "ilosc", "razem"],
+          products: {
+            prices: ["5,60", "3,23", "7,45", "10,00", "3,20", "9,22"],
+            names: ["chleb", "mąka", "masło", "kefir", "dżem", "makaron"],
+          },
+        };
+
+        let koszyk = [];
+
+        // generujemy selecty
+        for (let i = 0; i < data.products.prices.length; i++) {
+          const option = $("<option>")
+            .val(i)
+            .text(`${data.products.names[i]} (${data.products.prices[i]} zł`);
+
+          $("#prodSel").append(option);
+        }
+
+        //naglowek tabeli
+        function renderHeader(){
+          const tr = $("<tr>");
+        for (let i = 0; i < data.head.length; i++) {
+          
+          tr.append($("<th>").text(`${data.head[i]}`));
+          $("#table").append(tr);
+        }
+
+        }
+        renderHeader()
+        
+        //dodawanie przedmiotu
+        $("#dodaj").on("click", function () {
+          $("#table").empty();
+          renderHeader()
+          const id = $("#prodSel").val();
+          const addedId = koszyk.findIndex((produkt) => produkt.id == id);
+
+          console.log(addedId);
+
+          if (addedId != -1) {
+            // SCENARIUSZ 1: Produkt już jest w koszyku
+            koszyk[addedId].amount += 1;
+          } else {
+            // SCENARIUSZ 2: Produktu jeszcze nie ma w koszyku
+            koszyk.push({
+              id: id,
+              name: data.products.names[id],
+              price: data.products.prices[id],
+              amount: 1,
+            });
+          }
+
+          console.log(koszyk);
+
+          for (let i = 0; i < koszyk.length; i++) {
+            const Tr = $("<tr>");
+            Tr.append($("<td>").text(i+1));
+            Tr.append($("<td>").text(koszyk[i].name));
+            Tr.append($("<td>").text(koszyk[i].price));
+            Tr.append($("<td>").text(koszyk[i].amount));
+
+            const sumaTd = $("<td>")
+            const liczba = parseFloat(koszyk[i].amount)
+            const cena = parseFloat((koszyk[i].price).replace(",","."))
+            const suma = (liczba * cena).toFixed(2)
+            sumaTd.text(suma.replace(".",","))
+            
+            Tr.append(sumaTd)
+            $("#table").append(Tr)
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

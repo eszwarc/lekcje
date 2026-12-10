@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="jquery-4.1.0.js"></script>
+    <style>
+      #div {
+        height: 90px;
+        width: 90px;
+        border: 1px solid black;
+        color: aqua;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="div"></div>
+
+    <script>
+      $(document).ready(function () {
+        let cyfra = 0;
+        $("#div").on("mouseover", function () {
+          cyfra += 1;
+          if (cyfra == 5) {
+            $("#div").text("");
+            $("#div").css("width", "180px");
+            $("#div").css("height", "180px");
+          } else {
+            $("#div").text(cyfra);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
